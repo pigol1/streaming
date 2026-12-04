@@ -7,7 +7,7 @@ for every 1-minute tumbling window (event time, 5 s watermark delay).
 ```sh
 uv sync                                          # Python 3.12 + apache-flink 2.3.0
 export JAVA_HOME=/opt/homebrew/opt/openjdk@17
-uv run clicks-gen --out data/events              # terminal A: ~20 events/s, a new file every 2 s
+uv run clicks-gen --out data/events              # terminal A: ~5 events/s, a new file every 2 s
 uv run clicks-job --in data/events               # terminal B: prints +I[window_start, window_end, product, type, events, units, value]
 uv run pytest                                    # batch-mode check of the filter + window logic
 ```

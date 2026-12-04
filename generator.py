@@ -64,7 +64,7 @@ def positive(x):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", default="data/events")
-    p.add_argument("--rate", type=positive, default=20, help="approx events per second")
+    p.add_argument("--rate", type=positive, default=5, help="approx events per second")
     p.add_argument("--batch-seconds", type=positive, default=2)
     p.add_argument("--count", type=int, help="stop after this many events")
     a = p.parse_args(argv)
