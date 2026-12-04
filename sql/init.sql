@@ -1,7 +1,8 @@
 -- Init script for the Flink SQL Client. Run it from the repo root:
 --   $(brew --prefix apache-flink)/libexec/bin/sql-client.sh -i sql/init.sql
 -- Keep this DDL in step with source_ddl() in job.py.
-SET 'execution.target' = 'local';  -- run queries in-process; no cluster on :8081 needed
+-- Run queries in-process, so no cluster on :8081 is needed.
+SET 'execution.target' = 'local';
 SET 'execution.runtime-mode' = 'streaming';
 SET 'sql-client.execution.result-mode' = 'tableau';
 SET 'parallelism.default' = '1';
