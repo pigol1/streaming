@@ -12,6 +12,13 @@ uv run clicks-job --in data/events               # terminal B: prints +I[window_
 uv run pytest                                    # batch-mode check of the filter + window logic
 ```
 
+Interactive SQL shell over the live stream (needs `brew install apache-flink`; run from the repo root):
+```sh
+$(brew --prefix apache-flink)/libexec/bin/sql-client.sh -i sql/init.sql
+Flink SQL> SELECT event_type, COUNT(*) FROM clicks GROUP BY event_type;
+```
+Press `Ctrl+C` to cancel a running query, and type `QUIT;` to exit.
+
 Options: `clicks-gen --rate 50 --batch-seconds 1 --count 1000`, `clicks-job --pages /product,/cart`.
 
 Event schema (one per line):
