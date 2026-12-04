@@ -32,7 +32,7 @@ and prints per-product add_to_cart / checkout aggregates every minute.
 
 ## Files
 ```
-streaming/
+clickstream/
   pyproject.toml      # deps: apache-flink; scripts: clicks-gen, clicks-job; requires-python ==3.12.*
   generator.py        # clicks-gen: writes events-<n>.jsonl batches into --out (default data/events)
   job.py              # clicks-job: Flink SQL pipeline
